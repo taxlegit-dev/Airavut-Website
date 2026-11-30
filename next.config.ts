@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     serverActions: { bodySizeLimit: "12mb" },
+    agentUpgrade: "security",
   },
   async redirects() {
     // The vertical pages moved from /ikigai-* to /exams and /publishing.
