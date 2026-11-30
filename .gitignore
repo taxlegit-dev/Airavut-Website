@@ -1,7 +1,5 @@
 node_modules/
 .next/
-.env
-.env.local
 coverage/
 *.log
 *.tsbuildinfo
@@ -9,3 +7,4 @@ coverage/
 scratch/
 
 /Photos
+config.bat
