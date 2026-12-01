@@ -4,7 +4,6 @@ import { withLayeredHeroArt } from "@/lib/hero-art";
 import type { PageSlug } from "@/lib/site";
 import { InquiryForm } from "@/components/InquiryForm";
 import { CareerApplicationForm } from "@/components/CareerApplicationForm";
-import { otpRequired } from "@/lib/otp";
 import { withVerticalSiteLinks } from "@/lib/verticals";
 import Image from "next/image";
 
@@ -47,7 +46,7 @@ function InquirySection() {
             <p>We welcome enquiries from learners, schools, examination bodies, partners, investors, media and professionals.</p>
             <a className="textlink" href="/talk-to-us#talk-to-us-ways">See ways to work together</a>
           </div>
-          <InquiryForm otpRequired={otpRequired()} />
+          <InquiryForm />
         </div>
       </div>
     </section>
@@ -65,9 +64,9 @@ function CareerApplicationSection() {
             <h2 className="h2" id="career-apply-title">Grow Your Career with Airavut</h2>
             <p className="lede">Share a few details about yourself and the role you are interested in. It takes about three minutes.</p>
             <p>We review applications across teaching, academics, operations, examinations, publishing and technology. If your profile matches an opening, our team will contact you.</p>
-            <a className="textlink" href="#career-why">See the roles we hire for</a>
+            {/* <a className="textlink" href="#career-why">See the roles we hire for</a> */}
           </div>
-          <CareerApplicationForm otpRequired={otpRequired()} />
+          <CareerApplicationForm />
         </div>
       </div>
     </section>

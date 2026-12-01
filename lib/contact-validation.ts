@@ -37,6 +37,16 @@ export function phoneDigits(value: string) {
   return hasPrefix ? digits.slice(-10) : digits.slice(0, 10);
 }
 
-export const isValidPhone = (value: string) => /^\d{10}$/.test(value.trim());
+/** Returns an error message, or "" when the value is a plausible Indian mobile number:
+ *  10 digits starting with 6, 7, 8 or 9, and not one digit repeated (e.g. 9999999999). */
+export function phoneError(raw: string): string {
+  const value = raw.trim();
+  if (!value) return "Enter your phone or WhatsApp number.";
+  if (!/^\d+$/.test(value)) return "Use digits only.";
+  if (value.length !== 10) return `Enter all 10 digits of your mobile number (${value.length} entered).`;
+  if (!/^[6-9]/.test(value)) return "Indian mobile numbers start with 6, 7, 8 or 9.";
+  if (/^(\d)\1{9}$/.test(value)) return "Please enter your real mobile number.";
+  return "";
+}
 
-export const PHONE_ERROR = "Enter a 10-digit phone or WhatsApp number (digits only).";
+export const isValidPhone = (value: string) => phoneError(value) === "";
