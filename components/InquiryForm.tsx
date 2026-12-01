@@ -3,8 +3,8 @@
 // Temporarily disabled Turnstile anti-spam verification:
 // import Script from "next/script";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PHONE_ERROR, emailError, isValidPhone } from "@/lib/contact-validation";
-import { PhoneVerification } from "@/components/PhoneVerification";
+import { emailError, isValidPhone, phoneError } from "@/lib/contact-validation";
+import { PhoneInput } from "@/components/PhoneInput";
 
 declare global {
   interface Window {
@@ -26,7 +26,7 @@ const inquiryAreas = [
 
 type FieldErrors = Record<string, string>;
 
-function firstInvalidField(step: number, form: HTMLFormElement, otpRequired: boolean): FieldErrors {
+function firstInvalidField(step: number, form: HTMLFormElement): FieldErrors {
   const data = new FormData(form);
   const errors: FieldErrors = {};
   const value = (name: string) => String(data.get(name) ?? "").trim();
@@ -35,8 +35,8 @@ function firstInvalidField(step: number, form: HTMLFormElement, otpRequired: boo
     if (value("fullName").length < 2) errors.fullName = "Enter your full name.";
     const emailProblem = emailError(value("email"));
     if (emailProblem) errors.email = emailProblem;
-    if (!isValidPhone(value("phone"))) errors.phone = PHONE_ERROR;
-    else if (otpRequired && !value("phoneVerificationToken")) errors.phone = "Verify your phone number with the OTP before continuing.";
+    const phoneProblem = phoneError(value("phone"));
+    if (phoneProblem) errors.phone = phoneProblem;
   }
   if (step === 1) {
     if (value("organisation").length < 2) errors.organisation = "Enter your organisation name.";
@@ -51,7 +51,7 @@ function firstInvalidField(step: number, form: HTMLFormElement, otpRequired: boo
   return errors;
 }
 
-export function InquiryForm({ otpRequired = true }: { otpRequired?: boolean }) {
+export function InquiryForm() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
   const [selectedArea, setSelectedArea] = useState("");
@@ -113,7 +113,7 @@ export function InquiryForm({ otpRequired = true }: { otpRequired?: boolean }) {
   const move = async (direction: 1 | -1) => {
     if (!formRef.current) return;
     if (direction === 1) {
-      const nextErrors = firstInvalidField(step, formRef.current, otpRequired);
+      const nextErrors = firstInvalidField(step, formRef.current);
       setErrors(nextErrors);
       const first = Object.keys(nextErrors)[0];
       if (first) {
@@ -157,8 +157,8 @@ export function InquiryForm({ otpRequired = true }: { otpRequired?: boolean }) {
     event.preventDefault();
     const form = formRef.current;
     if (!form) return;
-    const step0Errors = firstInvalidField(0, form, otpRequired);
-    const step1Errors = firstInvalidField(1, form, otpRequired);
+    const step0Errors = firstInvalidField(0, form);
+    const step1Errors = firstInvalidField(1, form);
     const nextErrors = { ...step0Errors, ...step1Errors };
     setErrors(nextErrors);
     if (Object.keys(step0Errors).length) {
@@ -281,16 +281,12 @@ export function InquiryForm({ otpRequired = true }: { otpRequired?: boolean }) {
             />
             <FieldError text={errors.email} />
           </label>
-          <PhoneVerification
+          <PhoneInput
             id="inquiry-phone"
-            verify={otpRequired}
             label="Phone / WhatsApp"
             error={errors.phone}
             onPhoneChange={(digits) => {
               if (errors.phone && isValidPhone(digits)) setErrors((cur) => { const next = { ...cur }; delete next.phone; return next; });
-            }}
-            onVerifiedChange={(token) => {
-              if (token) setErrors((cur) => { const next = { ...cur }; delete next.phone; return next; });
             }}
           />
         </fieldset>

@@ -157,3 +157,7 @@ body { overflow-x: clip; }
 .vcard .textlink { display: block; align-self: center; text-align: center; max-width: 100%; line-height: 1.7; }
 .vcard .textlink span { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 1px; text-decoration-color: rgba(242, 217, 138, .45); }
 .vcard .textlink::after { display: inline-block; margin-left: 12px; font-size: .85em; }
+
+/* Career role tiles are links to the application form; keep them looking like the cards they were. */
+a.card.tile { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .2s; }
+a.card.tile:hover, a.card.tile:focus-visible { border-color: var(--gold); }

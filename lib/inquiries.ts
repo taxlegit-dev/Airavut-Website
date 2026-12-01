@@ -17,8 +17,7 @@ export const inquirySchema = z.object({
   message: z.string().transform(clean).pipe(z.string().min(10).max(2000)),
   // Temporarily disabled Turnstile anti-spam verification:
   // turnstileToken: z.string().min(1).max(2048)
-  turnstileToken: z.string().optional(),
-  phoneVerificationToken: z.string().max(500).optional()
+  turnstileToken: z.string().optional()
 });
 
 export const statusSchema = z.enum(["NEW", "CONTACTED", "IN_REVIEW", "CLOSED"]);

@@ -1,7 +1,14 @@
-import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
-import { pages } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/site";
 
-const page = pages["talk-to-us"];
-export const metadata: Metadata = { title: page.title, description: page.description, alternates: { canonical: page.path }, openGraph: { title: page.title, description: page.description, url: page.path } };
-export default function TalkToUsPage() { return <ContentPage slug="talk-to-us" />; }
+export const metadata = pageMetadata("talk-to-us");
+
+export default function TalkToUsPage() {
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd("talk-to-us")} />
+      <ContentPage slug="talk-to-us" />
+    </>
+  );
+}

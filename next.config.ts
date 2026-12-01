@@ -16,10 +16,16 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   async redirects() {
-    // The vertical pages moved from /ikigai-* to /exams and /publishing.
     return [
-      { source: "/ikigai-exams", destination: "/exams", permanent: true },
-      { source: "/ikigai-publishing", destination: "/publishing", permanent: true }
+      // Vertical renames: Ikigai Exams -> ISPA Awards, Ikigai Publishing -> It's A Book Publishing.
+      { source: "/exams", destination: "/ispa-awards", permanent: true },
+      { source: "/ikigai-exams", destination: "/ispa-awards", permanent: true },
+      { source: "/ispa", destination: "/ispa-awards", permanent: true },
+      { source: "/publishing", destination: "/book-publishing", permanent: true },
+      { source: "/ikigai-publishing", destination: "/book-publishing", permanent: true },
+      // TEMPORARY (non-permanent, so browsers do not cache them): the homepage already links to
+      // these final URLs. Remove each entry when its dedicated page is built.
+      { source: "/about", destination: "/ecosystem#ecosystem-about", permanent: false }
     ];
   },
   async headers() {
