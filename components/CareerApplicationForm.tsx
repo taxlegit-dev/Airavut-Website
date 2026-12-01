@@ -10,8 +10,8 @@ import {
   normalizeUrl,
   parseHttpUrl
 } from "@/lib/career";
-import { PHONE_ERROR, emailError, isValidPhone } from "@/lib/contact-validation";
-import { PhoneVerification } from "@/components/PhoneVerification";
+import { emailError, phoneError } from "@/lib/contact-validation";
+import { PhoneInput } from "@/components/PhoneInput";
 
 const steps = ["Contact", "Profile & links", "Role & motivation"] as const;
 const stepFields = [
@@ -35,7 +35,7 @@ function validateField(name: FieldName, raw: string): string {
   switch (name) {
     case "fullName": return value.length >= 2 ? "" : "Enter your full name (at least 2 characters).";
     case "email": return emailError(value);
-    case "phone": return isValidPhone(value) ? "" : PHONE_ERROR;
+    case "phone": return phoneError(value);
     case "location": return value.length >= 2 ? "" : "Enter your current city or location.";
     case "linkedinUrl":
       if (!value) return "Enter your LinkedIn profile URL.";
@@ -66,14 +66,11 @@ function validateStep(step: number, values: Values): FieldErrors {
   return errors;
 }
 
-export function CareerApplicationForm({ otpRequired = true }: { otpRequired?: boolean }) {
+export function CareerApplicationForm() {
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
   const [values, setValues] = useState<Values>(emptyValues);
   const [honeypot, setHoneypot] = useState("");
-  const [phoneToken, setPhoneToken] = useState<string | null>(null);
-  // Bumped to reset the phone field when the server rejects an expired verification.
-  const [phoneKey, setPhoneKey] = useState(0);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -110,12 +107,7 @@ export function CareerApplicationForm({ otpRequired = true }: { otpRequired?: bo
     if (first) focusField(first);
   };
 
-  // Step validation plus the OTP requirement, which lives outside the plain field values.
-  const checkStep = (index: number) => {
-    const stepErrors = validateStep(index, values);
-    if (otpRequired && index === 0 && !stepErrors.phone && !phoneToken) stepErrors.phone = "Verify your phone number with the OTP before continuing.";
-    return stepErrors;
-  };
+  const checkStep = (index: number) => validateStep(index, values);
 
   const next = () => {
     const stepErrors = checkStep(step);
@@ -146,7 +138,6 @@ export function CareerApplicationForm({ otpRequired = true }: { otpRequired?: bo
         linkedinUrl: normalizeUrl(values.linkedinUrl),
         resumeUrl: normalizeUrl(values.resumeUrl),
         portfolioUrl: normalizeUrl(values.portfolioUrl),
-        phoneVerificationToken: phoneToken ?? "",
         website: honeypot
       };
       const response = await fetch("/api/career-applications", {
@@ -159,12 +150,6 @@ export function CareerApplicationForm({ otpRequired = true }: { otpRequired?: bo
         const serverFields = (result.fields ?? []).filter((name): name is FieldName => name in emptyValues);
         if (serverFields.length) {
           const fieldErrors = Object.fromEntries(serverFields.map((name) => [name, validateField(name, values[name]) || "Please check this field."])) as FieldErrors;
-          if (serverFields.includes("phone") && isValidPhone(values.phone)) {
-            // The number is fine, so the verification expired: ask for a fresh OTP.
-            fieldErrors.phone = "Your phone verification expired. Please verify your number again.";
-            setPhoneToken(null);
-            setPhoneKey((key) => key + 1);
-          }
           const firstStep = stepFields.findIndex((fields) => fields.some((name) => serverFields.includes(name)));
           if (firstStep >= 0 && firstStep !== step) goTo(firstStep);
           showErrors(fieldErrors);
@@ -246,15 +231,12 @@ export function CareerApplicationForm({ otpRequired = true }: { otpRequired?: bo
               <FieldError id="career-location-error" text={errors.location} />
             </label>
           </div>
-          <PhoneVerification
-            key={phoneKey}
+          <PhoneInput
             id="career-phone"
-            verify={otpRequired}
-            initialPhone={values.phone}
             label="Phone / WhatsApp number"
+            value={values.phone}
             error={errors.phone}
             onPhoneChange={(phone) => update("phone", phone)}
-            onVerifiedChange={(token) => { setPhoneToken(token); if (token) setErrors((current) => ({ ...current, phone: "" })); }}
           />
         </fieldset>
 

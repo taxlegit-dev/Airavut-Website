@@ -1,14 +1,23 @@
-import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
-import { pages } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, pages, siteName, siteUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: pages.home.title,
+export const metadata = pageMetadata("home");
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl,
   description: pages.home.description,
-  alternates: { canonical: pages.home.path },
-  openGraph: { title: pages.home.title, description: pages.home.description, url: pages.home.path }
+  inLanguage: "en-IN"
 };
 
 export default function HomePage() {
-  return <ContentPage slug="home" />;
+  return (
+    <>
+      <JsonLd data={website} />
+      <ContentPage slug="home" />
+    </>
+  );
 }

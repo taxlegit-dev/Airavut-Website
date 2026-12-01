@@ -1,5 +1,5 @@
 // Ikigai verticals that get their own domain. Each one has an info page on this site
-// (/exams, /publishing) whose "Visit" button points at the vertical's domain.
+// (/ispa-awards, /book-publishing) whose "Visit" button points at the vertical's domain.
 //
 // Connecting a domain:
 //   1. Point the domain's DNS at this deployment (add it to the same hosting project).
@@ -11,18 +11,18 @@
 
 export const verticals = {
   exams: {
-    name: "Ikigai Exams & Certifications",
-    shortName: "Ikigai Exams",
+    name: "ISPA Awards",
+    shortName: "ISPA Awards",
     env: "IKIGAI_EXAMS_URL",
-    infoPath: "/exams",
+    infoPath: "/ispa-awards",
     description:
       "Structured frameworks for skill assessment, grading, certification and employment readiness across performing arts disciplines. Our new home is on its way."
   },
   publishing: {
-    name: "Ikigai Publishing",
-    shortName: "Ikigai Publishing",
+    name: "It’s A Book Publishing",
+    shortName: "It’s A Book Publishing",
     env: "IKIGAI_PUBLISHING_URL",
-    infoPath: "/publishing",
+    infoPath: "/book-publishing",
     description:
       "Course books, exam books and learning resources built on the Airavut methodology, for students, educators and institutions. Our new home is on its way."
   }

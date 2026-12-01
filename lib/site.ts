@@ -1,62 +1,132 @@
+import type { Metadata } from "next";
+
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://airavut.com";
 
+export const siteName = "Airavut Education Ventures";
+
+/** Default social-sharing image (1200×630). Pages can override it, e.g. the founder portrait. */
+export const defaultOgImage = { url: "/media/og-airavut.png", width: 1200, height: 630, alt: "Airavut Education Ventures, integrated performing arts education" };
+
+// Every public page: title (≤ 60 characters), description (≈ 140–160), keywords and the
+// breadcrumb label. Drives page metadata, the sitemap and llms.txt.
 export const pages = {
   home: {
     slug: "home",
     path: "/",
-    title: "Airavut Education Ventures | An Integrated Performing Arts Education Ecosystem",
+    name: "Home",
+    title: "Airavut Education Ventures | Performing Arts Education",
     description:
-      "Airavut Education Ventures connects performing arts learning, skill development, examinations, certification and publishing through an integrated education ecosystem."
+      "Airavut connects performing arts learning at Ikigai Schools, assessment and certification through ISPA Awards, and curriculum from It’s A Book Publishing.",
+    keywords: ["Airavut Education Ventures", "performing arts education", "performing arts skill development", "music, dance and theatre education", "performing arts certification", "Ikigai Schools", "ISPA Awards", "It’s A Book Publishing"]
   },
   ecosystem: {
     slug: "ecosystem",
     path: "/ecosystem",
-    title: "Ecosystem | Ikigai Schools, Ikigai Exams & Certifications, and Ikigai Publishing | Airavut",
+    name: "Ecosystem",
+    title: "About Airavut | Performing Arts Education Ecosystem",
     description:
-      "Explore Airavut’s connected performing arts ecosystem spanning structured learning, examinations, certification and publishing."
+      "Who we are and how Airavut connects Ikigai Schools, ISPA Awards and It’s A Book Publishing into one learner journey, from first lesson to certification.",
+    keywords: ["about Airavut", "Airavut Education Ventures", "performing arts education ecosystem", "learner journey", "performing arts learning methodology", "performing arts curriculum", "education partnerships"]
   },
   accreditations: {
     slug: "accreditations",
     path: "/accreditations",
-    title: "Accreditations, ISO Certifications & Exam Pathways | Airavut",
+    name: "Accreditations",
+    title: "Accreditations & ISO Certifications | Airavut",
     description:
-      "Discover Airavut’s ISO-certified quality framework and performing arts examination and certification pathways."
+      "Airavut’s ISO 21001, ISO 9001 and ISO 45001 certified systems, and exam pathways with Trinity College London, RSL Awards and Prayag Sangeet Samiti.",
+    keywords: ["Airavut accreditations", "ISO 21001 education", "ISO 9001", "ISO 45001", "Trinity College London exams", "Rockschool RSL Awards", "Prayag Sangeet Samiti", "performing arts examinations"]
   },
-  exams: {
-    slug: "exams",
-    path: "/exams",
-    title: "Ikigai Exams & Certifications | Performing Arts Assessment & Certification | Airavut",
+  "ikigai-schools": {
+    slug: "ikigai-schools",
+    path: "/ikigai-schools",
+    name: "Ikigai Schools",
+    title: "Ikigai Schools | Music, Dance & Theatre in Delhi & Noida",
     description:
-      "Ikigai Exams & Certifications is Airavut’s framework for performing arts examinations, skill assessment, grading, certification and employment readiness."
+      "Ikigai Schools offers structured training in music, vocals, dance and theatre across Indian and Western disciplines, with schools in New Delhi and Noida.",
+    keywords: ["Ikigai Schools", "performing arts school Delhi", "music classes Noida", "dance classes New Delhi", "theatre classes", "Kathak classes", "Bharatanatyam classes", "Hindustani and Western vocals", "piano guitar drums classes", "performing arts training"]
   },
-  publishing: {
-    slug: "publishing",
-    path: "/publishing",
-    title: "Ikigai Publishing | Course Books, Exam Books & Learning Resources | Airavut",
+  "ispa-awards": {
+    slug: "ispa-awards",
+    path: "/ispa-awards",
+    name: "ISPA Awards",
+    title: "ISPA Awards | Performing Arts Exams & Certification",
     description:
-      "Ikigai Publishing turns the Airavut methodology into course books, exam books, syllabi and teaching resources for students, educators and institutions."
+      "ISPA Awards is Airavut’s performing arts examination and certification vertical, building frameworks for skill assessment, grading and certification.",
+    keywords: ["ISPA Awards", "performing arts examinations", "music exams", "dance exams", "performing arts certification", "skill assessment", "grading framework", "employment readiness"]
+  },
+  "book-publishing": {
+    slug: "book-publishing",
+    path: "/book-publishing",
+    name: "It’s A Book Publishing",
+    title: "It’s A Book Publishing | Performing Arts Course & Exam Books",
+    description:
+      "It’s A Book Publishing turns the Airavut methodology into course books, exam books, syllabi and teaching resources for students, educators and institutions.",
+    keywords: ["It’s A Book Publishing", "performing arts course books", "music exam books", "performing arts syllabus", "teaching resources", "performing arts curriculum", "Airavut methodology"]
+  },
+  founder: {
+    slug: "founder",
+    path: "/founder",
+    name: "Shweta Singh",
+    title: "Shweta Singh | Founder, Airavut & Ikigai Schools",
+    description:
+      "Shweta Singh, founder of Airavut Education Ventures and Ikigai Schools, brings 16+ years of business leadership and nine years running a performing arts school.",
+    keywords: ["Shweta Singh", "Shweta Singh Airavut", "Shweta Singh Ikigai Schools", "founder Airavut Education Ventures", "Principal CEO Ikigai Schools", "performing arts education leader"]
   },
   leadership: {
     slug: "leadership",
     path: "/leadership",
-    title: "Leadership | Shweta Singh & Board of Directors | Airavut",
+    name: "Leadership",
+    title: "Leadership Team | Airavut Education Ventures",
     description:
-      "Meet the leadership behind Airavut Education Ventures and its integrated performing arts education platform."
+      "Meet Shweta Singh and Rajiv Thakur, the directors leading Airavut Education Ventures and its performing arts schools, examinations and publishing.",
+    keywords: ["Airavut leadership", "Airavut board of directors", "Shweta Singh", "Rajiv Thakur", "Airavut Education Ventures founders"]
   },
   career: {
     slug: "career",
     path: "/career",
+    name: "Careers",
     title: "Careers in Performing Arts Education | Airavut",
     description:
-      "Explore teaching, operations, business and marketing career opportunities in performing arts education at Airavut."
+      "Work with Airavut and Ikigai Schools: teaching, academic leadership, student relations, operations, events, examinations, publishing and technology roles.",
+    keywords: ["performing arts jobs", "music teacher jobs Delhi", "dance teacher jobs Noida", "theatre teacher jobs", "careers at Airavut", "Ikigai Schools careers", "arts education jobs"]
   },
   "talk-to-us": {
     slug: "talk-to-us",
     path: "/talk-to-us",
+    name: "Talk to Us",
     title: "Talk to Us | Contact Airavut Education Ventures",
     description:
-      "Contact Airavut Education Ventures about performing arts learning, certification, institutional partnerships, careers and investment."
+      "Contact Airavut about Ikigai Schools admissions, ISPA Awards examinations, It’s A Book Publishing, institutional partnerships, media and careers.",
+    keywords: ["contact Airavut", "Airavut Education Ventures contact", "performing arts partnerships", "Ikigai Schools admissions", "education partnerships India"]
   }
 } as const;
 
 export type PageSlug = keyof typeof pages;
+
+/**
+ * Complete metadata for one page: unique title and description, keywords, canonical URL and full
+ * Open Graph / Twitter tags. Page-level openGraph replaces the layout's, so every field is set here.
+ */
+export function pageMetadata(slug: PageSlug, overrides: { type?: "website" | "profile"; image?: { url: string; width: number; height: number; alt: string } } = {}): Metadata {
+  const { title, description, path, keywords } = pages[slug];
+  const image = overrides.image ?? defaultOgImage;
+  return {
+    title,
+    description,
+    keywords: [...keywords],
+    alternates: { canonical: path },
+    openGraph: { type: overrides.type ?? "website", siteName, locale: "en_IN", title, description, url: path, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] }
+  };
+}
+
+/** BreadcrumbList structured data for an inner page (Home → [parent] → page). */
+export function breadcrumbJsonLd(slug: PageSlug, parent?: PageSlug) {
+  const trail = [pages.home, ...(parent ? [pages[parent]] : []), pages[slug]];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((page, index) => ({ "@type": "ListItem", position: index + 1, name: page.name, item: new URL(page.path, siteUrl).toString() }))
+  };
+}

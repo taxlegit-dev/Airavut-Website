@@ -32,7 +32,6 @@ export const careerApplicationSchema = z.object({
   role: z.enum(ROLE_OPTIONS),
   noticePeriod: z.enum(NOTICE_PERIOD_OPTIONS),
   whyJoinUs: z.string().transform(cleanMultiline).pipe(z.string().min(LIMITS.whyJoinUsMin).max(LIMITS.whyJoinUsMax)),
-  phoneVerificationToken: z.string().max(500).optional(),
   // Honeypot: hidden from people, so any value marks the submission as automated.
   website: z.string().max(200).optional()
 });
