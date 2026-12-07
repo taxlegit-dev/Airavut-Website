@@ -301,6 +301,9 @@ export function CareerApplicationForm() {
       </div>
 
       {message ? <p className="form-status" role="alert">{message}</p> : null}
+      {step === steps.length - 1 ? (
+        <p className="form-consent">By submitting your application, you agree that Airavut may use your details to evaluate it, as described in our <a href="/privacy-policy" target="_blank">Privacy Policy</a> and <a href="/terms-of-use" target="_blank">Terms of Use</a>.</p>
+      ) : null}
       <div className="form-actions">
         {step > 0 ? <button type="button" className="btn btn-ghost" onClick={() => goTo(step - 1)} disabled={submitting}>Back</button> : <span />}
         {step < steps.length - 1 ? (
