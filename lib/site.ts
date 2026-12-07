@@ -66,7 +66,7 @@ export const pages = {
   },
   founder: {
     slug: "founder",
-    path: "/founder",
+    path: "/leadership/shwetasingh",
     name: "Shweta Singh",
     title: "Shweta Singh | Founder, Airavut & Ikigai Schools",
     description:
@@ -99,10 +99,45 @@ export const pages = {
     description:
       "Contact Airavut about Ikigai Schools admissions, ISPA Awards examinations, It’s A Book Publishing, institutional partnerships, media and careers.",
     keywords: ["contact Airavut", "Airavut Education Ventures contact", "performing arts partnerships", "Ikigai Schools admissions", "education partnerships India"]
+  },
+  "privacy-policy": {
+    slug: "privacy-policy",
+    path: "/privacy-policy",
+    name: "Privacy Policy",
+    title: "Privacy Policy | Airavut Education Ventures",
+    description:
+      "How Airavut Education Ventures collects, uses, shares, retains and protects personal information submitted through airavut.com, and your rights over it.",
+    keywords: ["Airavut privacy policy", "Airavut Education Ventures privacy", "personal information", "data protection", "grievance officer"]
+  },
+  "terms-of-use": {
+    slug: "terms-of-use",
+    path: "/terms-of-use",
+    name: "Terms of Use",
+    title: "Terms of Use | Airavut Education Ventures",
+    description:
+      "The terms that govern use of airavut.com, the corporate website of Airavut Education Ventures, including intellectual property, acceptable use and liability.",
+    keywords: ["Airavut terms of use", "Airavut Education Ventures terms", "website terms", "acceptable use", "intellectual property"]
+  },
+  "cookie-policy": {
+    slug: "cookie-policy",
+    path: "/cookie-policy",
+    name: "Cookie Policy",
+    title: "Cookie Policy | Airavut Education Ventures",
+    description:
+      "How Airavut Education Ventures uses cookies and similar technologies on airavut.com, the types of cookies involved and how to manage your choices.",
+    keywords: ["Airavut cookie policy", "cookies", "similar technologies", "cookie choices", "third-party technologies"]
   }
 } as const;
 
 export type PageSlug = keyof typeof pages;
+
+/** Policy pages: listed in the sitemap at low priority and linked from the footer. */
+export const legalSlugs: readonly PageSlug[] = ["privacy-policy", "terms-of-use", "cookie-policy"];
+
+/** Official contact channels, shared by the footer, contact page and structured data. */
+export const whatsappNumber = "+91 92205 53320";
+export const whatsappUrl = "https://wa.me/919220553320";
+export const linkedInUrl = "https://www.linkedin.com/company/airavut-education-ventures/";
 
 /**
  * Complete metadata for one page: unique title and description, keywords, canonical URL and full

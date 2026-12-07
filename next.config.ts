@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
       { source: "/ispa", destination: "/ispa-awards", permanent: true },
       { source: "/publishing", destination: "/book-publishing", permanent: true },
       { source: "/ikigai-publishing", destination: "/book-publishing", permanent: true },
+      // Founder profile moved under Leadership.
+      { source: "/founder", destination: "/leadership/shwetasingh", permanent: true },
       // TEMPORARY (non-permanent, so browsers do not cache them): the homepage already links to
       // these final URLs. Remove each entry when its dedicated page is built.
       { source: "/about", destination: "/ecosystem#ecosystem-about", permanent: false }
