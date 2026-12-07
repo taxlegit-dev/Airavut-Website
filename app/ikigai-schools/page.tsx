@@ -13,7 +13,7 @@ const organization = {
   description: page.description,
     alternateName: "Ikigai Schools of Performing Arts",
     foundingDate: "2025",
-    founder: { "@type": "Person", name: "Shweta Singh", url: new URL("/founder", siteUrl).toString() },
+    founder: { "@type": "Person", name: "Shweta Singh", url: new URL(pages.founder.path, siteUrl).toString() },
     areaServed: ["New Delhi", "Noida"],
     sameAs: ["https://www.ikigaischools.com/"],
   parentOrganization: { "@type": "EducationalOrganization", name: "Airavut Education Ventures Private Limited", url: siteUrl }

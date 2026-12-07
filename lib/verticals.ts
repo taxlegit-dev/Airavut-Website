@@ -15,6 +15,7 @@ export const verticals = {
     shortName: "ISPA Awards",
     env: "IKIGAI_EXAMS_URL",
     infoPath: "/ispa-awards",
+    logo: { src: "/media/logos/ispa-awards.svg", alt: "ISPA Awards, Ikigai School of Performing Arts Awards", width: 907, height: 420 },
     description:
       "Structured frameworks for skill assessment, grading, certification and employment readiness across performing arts disciplines. Our new home is on its way."
   },
@@ -23,6 +24,7 @@ export const verticals = {
     shortName: "It’s A Book Publishing",
     env: "IKIGAI_PUBLISHING_URL",
     infoPath: "/book-publishing",
+    logo: { src: "/media/logos/book-publishing.svg", alt: "It Is A Book Publishing", width: 904, height: 764 },
     description:
       "Course books, exam books and learning resources built on the Airavut methodology, for students, educators and institutions. Our new home is on its way."
   }

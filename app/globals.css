@@ -161,3 +161,52 @@ body { overflow-x: clip; }
 /* Career role tiles are links to the application form; keep them looking like the cards they were. */
 a.card.tile { color: inherit; text-decoration: none; cursor: pointer; transition: border-color .2s; }
 a.card.tile:hover, a.card.tile:focus-visible { border-color: var(--gold); }
+
+/* Policy pages (privacy, terms, cookies): a compact header, then a readable column with a sticky contents list. */
+.legal-hero { position: relative; padding: calc(88px + env(safe-area-inset-top, 0px) + clamp(40px, 7vw, 96px)) 0 clamp(24px, 3vw, 40px); background: radial-gradient(ellipse 70% 120% at 85% 0%, rgba(155,107,255,.16), transparent 60%), var(--navy); }
+.legal-hero .wrap { display: flex; flex-direction: column; gap: 14px; }
+.legal-hero .crumb { margin-bottom: 18px; }
+.legal-hero .eyebrow { margin: 0; }
+.legal-meta { color: var(--faint); font-family: var(--ff-display); font-size: 15px; font-style: italic; }
+.legal.sec { padding-top: clamp(32px, 4vw, 56px); overflow: clip; } /* clip, not hidden: hidden would trap the sticky contents list */
+.legal-grid { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 760px); gap: clamp(40px, 6vw, 112px); align-items: start; }
+.legal-toc { position: sticky; top: calc(88px + env(safe-area-inset-top, 0px) + 24px); display: grid; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.legal-toc ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; color: var(--faint); font-size: 15px; line-height: 1.4; }
+.legal-toc a { color: var(--muted); text-decoration: none; }
+.legal-toc a:hover, .legal-toc a:focus-visible { color: var(--gold-l); }
+.legal-body { display: grid; gap: clamp(32px, 3vw, 44px); min-width: 0; }
+.legal-body > section { display: grid; gap: 14px; scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px) + 24px); }
+.legal-body h2 { margin: 0; font-weight: 400; font-size: clamp(22px, 1.6vw, 28px); line-height: 1.25; color: #fff; }
+.legal-body p, .legal-body dd { color: var(--muted); max-width: 70ch; overflow-wrap: anywhere; }
+.legal-body strong { color: #fff; font-weight: 500; }
+.legal-body a { color: var(--gold-l); text-underline-offset: 3px; }
+.legal-contact { margin: 6px 0 0; display: grid; gap: 14px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.legal-contact dt { font-family: var(--ff-display); font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.legal-contact dd { margin: 2px 0 0; }
+.legal-related { padding-top: 28px; border-top: 1px solid var(--line); color: var(--faint) !important; font-size: 15px; }
+@media (max-width: 900px) {
+  .legal-grid { grid-template-columns: minmax(0, 1fr); }
+  .legal-toc { position: static; }
+}
+
+/* WhatsApp shortcut, bottom right on every public page. Hidden while the cookie notice is open. */
+.wa-float { position: fixed; z-index: 60; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #25D366; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s, box-shadow .2s; }
+.wa-float:hover, .wa-float:focus-visible { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 36px rgba(37,211,102,.35); color: #fff; }
+body:has(.cookie-notice) .wa-float { display: none; }
+@media (max-width: 599px) { .wa-float { width: 52px; height: 52px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); } }
+
+/* Cookie notice: first visit only (see components/CookieNotice.tsx). */
+.cookie-notice { position: fixed; z-index: 70; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(960px, calc(100% - 40px)); display: flex; align-items: center; gap: 20px 32px; padding: 20px 24px 20px 28px; border: 1px solid rgba(242,217,138,.35); border-radius: 20px; background: rgba(13,21,48,.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0,0,0,.45); animation: cookie-in .45s var(--ease-premium, ease-out) both; }
+.cookie-notice p { flex: 1; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.cookie-notice a { color: var(--gold-l); text-underline-offset: 3px; }
+.cookie-notice .btn { flex-shrink: 0; min-height: 46px; padding: 0 34px; font-size: 16px; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 599px) {
+  .cookie-notice { flex-direction: column; align-items: stretch; gap: 14px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: calc(100% - 24px); padding: 18px; }
+  .cookie-notice p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cookie-notice { animation: none; } .wa-float { transition: none; } }
+
+/* Consent line above the final submit button of the enquiry and career forms. */
+.form-consent { color: var(--faint); font-size: 13px; line-height: 1.5; }
+.form-consent a { color: var(--gold-l); text-underline-offset: 3px; }

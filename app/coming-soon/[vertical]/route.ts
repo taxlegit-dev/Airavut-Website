@@ -17,7 +17,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/coming-soon/[ve
   const { vertical } = await ctx.params;
   if (!isVerticalKey(vertical)) return new Response("Not found", { status: 404 });
 
-  const { name, description, infoPath } = verticals[vertical];
+  const { name, description, infoPath, logo } = verticals[vertical];
   const home = new URL("/", siteUrl).toString();
   const learnMore = new URL(infoPath, siteUrl).toString();
   const contact = new URL("/talk-to-us", siteUrl).toString();
@@ -47,7 +47,7 @@ body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-si
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;pointer-events:none}
 header,main,footer{position:relative;z-index:1;width:min(1440px,100% - 2*var(--gut));margin-inline:auto}
 header{padding-top:calc(24px + env(safe-area-inset-top,0px))}
-header img{display:block;height:auto;width:min(180px,48vw)}
+header img{display:block;width:auto;height:clamp(64px,9vw,112px);max-width:min(260px,70vw);object-fit:contain;object-position:left center}
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding-block:64px}
 .eyebrow{margin:0;font-family:Poppins,sans-serif;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l)}
 h1{margin:0 0 -.18em;padding-bottom:.18em;font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(52px,11vw,168px);line-height:1.05;letter-spacing:-.03em;background:linear-gradient(100deg,var(--gold-l) 0%,var(--gold) 55%,#fff3cf 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
@@ -65,7 +65,7 @@ footer a{color:var(--gold-l);text-decoration:none}
 <body>
 <div class="page">
 <img class="art" alt="" src="${asset("/media/ambient-rings-center.svg")}">
-<header><a href="${home}" aria-label="Airavut Education Ventures home"><img alt="Airavut Education Ventures" width="214" height="60" src="${asset("/media/airavut-logo.png")}"></a></header>
+<header><img alt="${escape(logo.alt)}" width="${logo.width}" height="${logo.height}" src="${asset(logo.src)}"></header>
 <main>
 <p class="eyebrow">${escape(name)}</p>
 <h1>Coming Soon</h1>

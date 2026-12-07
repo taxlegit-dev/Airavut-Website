@@ -1,3 +1,4 @@
+body:has(.admin-shell) .wa-float,body:has(.admin-shell) .cookie-notice{display:none}
 body:has(.admin-shell) > .skip,body:has(.admin-shell) > div:has(> .site-head),body:has(.admin-shell) > div:has(> .site-foot){display:none}
 .admin-shell { min-height: 100vh; background: #070b18; color: #f7f8ff; font-family: var(--ff-body); }
 .admin-shell h1,.admin-shell h2,.admin-shell button,.admin-shell input,.admin-shell select { font-family: var(--ff-display); }
