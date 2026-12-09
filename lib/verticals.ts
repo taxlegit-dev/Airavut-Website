@@ -20,8 +20,8 @@ export const verticals = {
       "Structured frameworks for skill assessment, grading, certification and employment readiness across performing arts disciplines. Our new home is on its way."
   },
   publishing: {
-    name: "It’s A Book Publishing",
-    shortName: "It’s A Book Publishing",
+    name: "It Is A Book Publishing",
+    shortName: "It Is A Book Publishing",
     env: "IKIGAI_PUBLISHING_URL",
     infoPath: "/book-publishing",
     logo: { src: "/media/logos/book-publishing.svg", alt: "It Is A Book Publishing", width: 904, height: 764 },

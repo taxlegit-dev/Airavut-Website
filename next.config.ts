@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Vertical renames: Ikigai Exams -> ISPA Awards, Ikigai Publishing -> It's A Book Publishing.
+      // Vertical renames: Ikigai Exams -> ISPA Awards, Ikigai Publishing -> It Is A Book Publishing.
       { source: "/exams", destination: "/ispa-awards", permanent: true },
       { source: "/ikigai-exams", destination: "/ispa-awards", permanent: true },
       { source: "/ispa", destination: "/ispa-awards", permanent: true },
