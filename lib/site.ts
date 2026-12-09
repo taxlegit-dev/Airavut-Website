@@ -16,8 +16,8 @@ export const pages = {
     name: "Home",
     title: "Airavut Education Ventures | Performing Arts Education",
     description:
-      "Airavut connects performing arts learning at Ikigai Schools, assessment and certification through ISPA Awards, and curriculum from It’s A Book Publishing.",
-    keywords: ["Airavut Education Ventures", "performing arts education", "performing arts skill development", "music, dance and theatre education", "performing arts certification", "Ikigai Schools", "ISPA Awards", "It’s A Book Publishing"]
+      "Airavut connects performing arts learning at Ikigai Schools, assessment and certification through ISPA Awards, and curriculum from It Is A Book Publishing.",
+    keywords: ["Airavut Education Ventures", "performing arts education", "performing arts skill development", "music, dance and theatre education", "performing arts certification", "Ikigai Schools", "ISPA Awards", "It Is A Book Publishing"]
   },
   ecosystem: {
     slug: "ecosystem",
@@ -25,7 +25,7 @@ export const pages = {
     name: "Ecosystem",
     title: "About Airavut | Performing Arts Education Ecosystem",
     description:
-      "Who we are and how Airavut connects Ikigai Schools, ISPA Awards and It’s A Book Publishing into one learner journey, from first lesson to certification.",
+      "Who we are and how Airavut connects Ikigai Schools, ISPA Awards and It Is A Book Publishing into one learner journey, from first lesson to certification.",
     keywords: ["about Airavut", "Airavut Education Ventures", "performing arts education ecosystem", "learner journey", "performing arts learning methodology", "performing arts curriculum", "education partnerships"]
   },
   accreditations: {
@@ -58,11 +58,11 @@ export const pages = {
   "book-publishing": {
     slug: "book-publishing",
     path: "/book-publishing",
-    name: "It’s A Book Publishing",
-    title: "It’s A Book Publishing | Performing Arts Course & Exam Books",
+    name: "It Is A Book Publishing",
+    title: "It Is A Book Publishing | Performing Arts Course & Exam Books",
     description:
-      "It’s A Book Publishing turns the Airavut methodology into course books, exam books, syllabi and teaching resources for students, educators and institutions.",
-    keywords: ["It’s A Book Publishing", "performing arts course books", "music exam books", "performing arts syllabus", "teaching resources", "performing arts curriculum", "Airavut methodology"]
+      "It Is A Book Publishing turns the Airavut methodology into course books, exam books, syllabi and teaching resources for students, educators and institutions.",
+    keywords: ["It Is A Book Publishing", "performing arts course books", "music exam books", "performing arts syllabus", "teaching resources", "performing arts curriculum", "Airavut methodology"]
   },
   founder: {
     slug: "founder",
@@ -97,7 +97,7 @@ export const pages = {
     name: "Talk to Us",
     title: "Talk to Us | Contact Airavut Education Ventures",
     description:
-      "Contact Airavut about Ikigai Schools admissions, ISPA Awards examinations, It’s A Book Publishing, institutional partnerships, media and careers.",
+      "Contact Airavut about Ikigai Schools admissions, ISPA Awards examinations, It Is A Book Publishing, institutional partnerships, media and careers.",
     keywords: ["contact Airavut", "Airavut Education Ventures contact", "performing arts partnerships", "Ikigai Schools admissions", "education partnerships India"]
   },
   "privacy-policy": {

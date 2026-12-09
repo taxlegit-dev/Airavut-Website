@@ -66,7 +66,7 @@ const organization = {
       addressCountry: "IN"
     }
   ],
-  subOrganization: ["Ikigai Schools", "ISPA Awards", "It’s A Book Publishing"].map((name) => ({
+  subOrganization: ["Ikigai Schools", "ISPA Awards", "It Is A Book Publishing"].map((name) => ({
     "@type": "Organization",
     name
   }))
