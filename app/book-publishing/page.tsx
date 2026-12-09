@@ -8,7 +8,7 @@ export const metadata = pageMetadata("book-publishing");
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "It’s A Book Publishing",
+  name: "It Is A Book Publishing",
   url: new URL(page.path, siteUrl).toString(),
   description: page.description,
   parentOrganization: { "@type": "EducationalOrganization", name: "Airavut Education Ventures Private Limited", url: siteUrl }
